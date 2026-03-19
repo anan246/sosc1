@@ -299,3 +299,44 @@ background:#00c853;
 transform:scale(1.05);
 
 }
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+}
+/* ===== UI/UX Improvements Added ===== */
+
+
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .difficulty-selector {
+    flex-wrap: wrap;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  textarea {
+    font-size: 16px;
+  }
+}
+
+
+button:hover {
+  opacity: 0.9;
+}
+
+
+.quote-box {
+  user-select: none;
+}

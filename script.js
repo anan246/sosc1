@@ -48,6 +48,7 @@ let sessionCompleted = 0;
 let sessionStartTime = 0;
 let totalWPM = 0;
 let bestAccuracy = 0;
+let timerStarted = false; // ✅ NEW
 
 highScoreDisplay.textContent = highScore;
 totalCompletedDisplay.textContent = totalCompleted;
@@ -68,6 +69,11 @@ document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 difficulty = btn.dataset.level;
 });
+});
+
+document.addEventListener("copy", (e) => {
+  e.preventDefault();
+  alert("Copying is disabled!");
 });
 
 playAgainBtn.addEventListener('click',()=>{
@@ -106,8 +112,11 @@ input.disabled=false;
 input.focus();
 
 time=0;
-startTime = Date.now();
-testActive = true;
+
+// ❌ REMOVED auto start
+startTime = 0;
+testActive = false;
+timerStarted = false;
 
 timeDisplay.textContent='0.0s';
 
@@ -118,23 +127,26 @@ progressBar.style.width='0%';
 wpmDisplay.textContent=0;
 
 clearInterval(timer);
-timer=setInterval(updateTimer,100);
 }
 
 function updateTimer(){
-
 if(!testActive) return;
 
 time = ((Date.now() - startTime) / 1000).toFixed(1);
-
 timeDisplay.textContent=time+'s';
 
 calculateWPM();
-
 }
 
 input.addEventListener("input",()=>{
-if(!testActive) return;
+
+// ✅ START TIMER ON FIRST INPUT
+if(!timerStarted){
+  startTime = Date.now();
+  testActive = true;
+  timer = setInterval(updateTimer,100);
+  timerStarted = true;
+}
 
 const quoteChars=quoteDisplay.querySelectorAll("span");
 const typedChars=input.value.split("");
@@ -208,15 +220,10 @@ loadNextQuote();
 });
 
 function calculateWPM(){
-
 const words=correctChars/5;
-
 const minutes=time/60;
-
 const wpm=Math.round(words/minutes || 0);
-
 wpmDisplay.textContent=wpm;
-
 }
 
 function calculateAccuracy(){
